@@ -1,0 +1,25 @@
+{
+  "name": "GREENLIGHT · Where choices become results.",
+  "short_name": "GREENLIGHT",
+  "description": "글로벌 거시경제 신호등 터미널 — Where choices become results.",
+  "start_url": "/greenlight/",
+  "scope": "/greenlight/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "icons": [
+    {
+      "src": "/greenlight/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/greenlight/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
