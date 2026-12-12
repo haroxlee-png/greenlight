@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Where choices become results.</title>
+<style>
+  :root {
+    --bg: #040507;
+    --card: #0B0D12;
+    --card-2: #12151E;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.19);
+    --text: #F4F5F7;
+    --text-sub: #949BA8;
+    --text-muted: #5C6370;
+    --gold: #DFBE76;
+    --green: #00E676;
+    --green-glow: rgba(0, 230, 118, 0.65);
+    --amber: #FFB300;
+    --amber-glow: rgba(255, 179, 0, 0.65);
+    --red: #FF2E4C;
+    --red-glow: rgba(255, 46, 76, 0.65);
+    --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-serif: "Bodoni Moda", Georgia, serif;
+    --font-cond: "Barlow Condensed", "Pretendard", sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ========== 인트로: 별빛 흐르는 블랙홀 & GREENLIGHT 입구 ========== */
+  .bh-gate {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(34px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+    background: radial-gradient(circle at 50% 44%, #0E1220 0%, #05060A 52%, #020204 100%);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    transition: opacity 0.52s ease, transform 0.58s ease;
+  }
+  .bh-gate.opening {
+    opacity: 0;
+    transform: scale(1.16);
+    pointer-events: none;
+  }
+  #starfield {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .gate-top-mark {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.68em;
+    letter-spacing: 0.28em;
+    color: rgba(223, 190, 118, 0.78);
+    text-transform: uppercase;
+  }
+
+  .bh-center {
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .bh-portal-btn {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    transition: transform 0.16s ease;
+  }
+  .bh-portal-btn:active { transform: scale(0.95); }
+
+  .bh-aura {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(223,190,118,0.28) 22%, rgba(0,230,118,0.12) 48%, rgba(56,189,248,0.06) 68%, transparent 80%);
+    filter: blur(14px);
+    animation: bhPulse 4.6s ease-in-out infinite;
+  }
+  .bh-accretion {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(223, 190, 118, 0.95),
+      rgba(0, 230, 118, 0.52),
+      rgba(96, 165, 250, 0.35),
+      rgba(223, 190, 118, 0.12),
+      rgba(255, 245, 214, 0.98),
+      rgba(223, 190, 118, 0.95)
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent 55%, #000 58%, #000 84%, transparent 100%);
+    mask: radial-gradient(farthest-side, transparent 55%, #000 58%, #000 84%, transparent 100%);
+    animation: bhSpin 11s linear infinite;
+    filter: drop-shadow(0 0 18px rgba(223,190,118,0.5));
+  }
+  .bh-ring {
+    position: absolute;
+    width: 216px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 234, 188, 0.52);
+    box-shadow: 0 0 22px rgba(223, 190, 118, 0.38), inset 0 0 12px rgba(0, 230, 118, 0.22);
+    transform: rotate(-13deg);
+  }
+  .bh-horizon {
+    position: relative;
+    z-index: 2;
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 48%, #020204 65%, #0F1320 92%, rgba(223,190,118,0.85) 100%);
+    box-shadow: 0 0 0 1.5px rgba(255,232,180,0.65), 0 0 32px rgba(223,190,118,0.48), inset 0 0 26px #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 블랙홀 중심의 미니멀 깜빡이는 신호등 */
+  .mini-signal {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 7px;
+    border-radius: 999px;
+    background: rgba(8, 10, 15, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ms-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #1A1D26;
+    transition: all 0.28s ease;
+  }
+  .ms-dot.r { animation: blinkR 3.6s infinite; }
+  .ms-dot.a { animation: blinkA 3.6s infinite; }
+  .ms-dot.g { animation: blinkG 3.6s infinite; }
+
+  @keyframes blinkR {
+    0%, 22% { background: #FF2E4C; box-shadow: 0 0 10px #FF2E4C, 0 0 20px rgba(255,46,76,0.7); }
+    28%, 100% { background: #1A1D26; box-shadow: none; }
+  }
+  @keyframes blinkA {
+    0%, 26% { background: #1A1D26; box-shadow: none; }
+    32%, 54% { background: #FFB300; box-shadow: 0 0 10px #FFB300, 0 0 20px rgba(255,179,0,0.7); }
+    60%, 100% { background: #1A1D26; box-shadow: none; }
+  }
+  @keyframes blinkG {
+    0%, 58% { background: #1A1D26; box-shadow: none; }
+    64%, 94% { background: #00E676; box-shadow: 0 0 12px #00E676, 0 0 26px rgba(0,230,118,0.85); }
+    100% { background: #1A1D26; box-shadow: none; }
+  }
+  @keyframes bhSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes bhPulse { 0%,100% { transform: scale(1); opacity: 0.88; } 50% { transform: scale(1.07); opacity: 1; } }
+
+  .slogan-flow {
+    margin: 0 0 26px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.38em, 5.4vw, 1.76em);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    background: linear-gradient(90deg, #6E7685 0%, #DFBE76 26%, #FFFFFF 50%, #DFBE76 74%, #6E7685 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerFlow 4s linear infinite;
+  }
+  @keyframes shimmerFlow {
+    from { background-position: 220% center; }
+    to { background-position: 0% center; }
+  }
+
+  .greenlight-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    border: 1px solid rgba(0, 230, 118, 0.58);
+    background: linear-gradient(135deg, rgba(0, 230, 118, 0.16), rgba(0, 230, 118, 0.06));
+    color: #EEFFF6;
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    padding: 14px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 26px rgba(0, 230, 118, 0.22);
+    transition: all 0.18s ease;
+    animation: glBreathe 2.6s ease-in-out infinite;
+  }
+  .greenlight-btn::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 230, 118, 0.45);
+    animation: glRipple 2.2s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes glBreathe {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 230, 118, 0.18); }
+    50% { box-shadow: 0 0 34px rgba(0, 230, 118, 0.42); }
+  }
+  @keyframes glRipple {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.14, 1.38); opacity: 0; }
+  }
+  .greenlight-btn .gl-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+  .gl-arrow {
+    display: inline-flex;
+    align-items: center;
+    color: var(--green);
+    animation: nudgeRight 1.3s ease-in-out infinite;
+  }
+  @keyframes nudgeRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  .tap-hint {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.66em;
+    letter-spacing: 0.24em;
+    color: rgba(110, 231, 183, 0.72);
+    animation: hintFade 2.2s ease-in-out infinite;
+  }
+  @keyframes hintFade {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.95; }
+  }
+  .greenlight-btn:active, .greenlight-btn.tap-flash {
+    background: var(--green);
+    color: #040507;
+    box-shadow: 0 0 28px var(--green-glow);
+    transform: scale(0.95);
+  }
+
+  .bh-credit {
+    position: relative;
+    z-index: 2;
+    font-size: 0.74em;
+    color: var(--text-sub);
+    letter-spacing: 0.14em;
+  }
+
+  /* ========== 본 화면: 블랙 카드 매크로 터미널 ========== */
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .header-left { min-width: 0; flex: 1; }
+  .title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.06em, 4.1vw, 1.26em);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    color: var(--gold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sub {
+    margin: 3px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .pill-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text-sub);
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .pill-btn:active, .pill-btn.tap-flash {
+    background: var(--gold);
+    color: #040507;
+    border-color: var(--gold);
+    transform: scale(0.95);
+  }
+
+  /* 블랙카드 신호등 히어로 */
+  .black-hero {
+    background: linear-gradient(155deg, #10131A 0%, #07080C 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .hero-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .traffic-housing {
+    flex-shrink: 0;
+    background: #030406;
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 24px;
+    padding: 10px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: inset 0 4px 14px rgba(0,0,0,0.92);
+  }
+  .lamp {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #161820;
+    border: 1px solid #262A36;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .lamp.red.on {
+    background: radial-gradient(circle at 35% 35%, #FF8DA1, var(--red) 62%, #B8001F 100%);
+    border-color: #FFC2CC;
+    box-shadow: 0 0 14px var(--red), 0 0 32px var(--red-glow);
+  }
+  .lamp.amber.on {
+    background: radial-gradient(circle at 35% 35%, #FFE082, var(--amber) 62%, #C67C00 100%);
+    border-color: #FFF0B3;
+    box-shadow: 0 0 14px var(--amber), 0 0 32px var(--amber-glow);
+  }
+  .lamp.green.on {
+    background: radial-gradient(circle at 35% 35%, #80FFB8, var(--green) 62%, #00A152 100%);
+    border-color: #C2FFE0;
+    box-shadow: 0 0 14px var(--green), 0 0 32px var(--green-glow);
+  }
+
+  .hero-body { min-width: 0; flex: 1; }
+  .signal-pill {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+  }
+  .pill-green { background: rgba(0,230,118,0.14); color: #69F0AE; border: 1px solid rgba(0,230,118,0.38); }
+  .pill-amber { background: rgba(255,179,0,0.14); color: #FFD54F; border: 1px solid rgba(255,179,0,0.38); }
+  .pill-red { background: rgba(255,46,76,0.14); color: #FF8A9B; border: 1px solid rgba(255,46,76,0.38); }
+
+  .hero-title {
+    margin: 0 0 5px;
+    font-size: clamp(1.04em, 3.6vw, 1.18em);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .hero-desc {
+    margin: 0;
+    font-size: 0.82em;
+    color: var(--text-sub);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .score-guide-btn {
+    margin-top: 10px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .score-guide-btn:active, .score-guide-btn.tap-flash {
+    background: var(--gold);
+    color: #040507;
+  }
+  .score-guide-box {
+    margin-top: 14px;
+    padding: 13px 14px;
+    background: #06070A;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    font-size: clamp(0.71em, 3vw, 0.78em);
+    color: var(--text-sub);
+    line-height: 1.55;
+  }
+  .sg-badges {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    white-space: nowrap;
+    font-size: 0.96em;
+  }
+  .sg-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.06);
+    white-space: nowrap;
+  }
+  .sg-row:last-child { border-bottom: none; }
+  .sg-label { overflow: hidden; text-overflow: ellipsis; }
+  .sg-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); flex-shrink: 0; text-align: right; }
+
+  /* 미니멀 탭 바 */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 10px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tab-btn:active, .tab-btn.tap-flash {
+    background: rgba(223, 190, 118, 0.2);
+    color: var(--gold);
+  }
+  .tab-btn.active {
+    background: #F4F5F7;
+    color: #040507;
+  }
+
+  /* 블랙 카드 그리드 */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .metric-card:active, .metric-card.tap-flash {
+    background: var(--card-2);
+    border-color: var(--gold);
+  }
+  .m-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .m-name {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-sub);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .m-led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .m-mid {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .m-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.24em, 4.5vw, 1.44em);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .m-delta {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74em;
+    font-weight: 600;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
+  }
+  .m-summary {
+    margin: 0;
+    font-size: 0.81em;
+    color: var(--text-sub);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .m-detail {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.8em;
+    color: #D1D5DB;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  .black-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+  }
+  .slider-row { margin-bottom: 16px; }
+  .slider-row:last-child { margin-bottom: 0; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84em;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .slider-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--gold);
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+
+  .app-footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.74em;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(10px);
+    background: var(--gold);
+    color: #040507;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<section class="bh-gate" id="bh-gate">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="gate-top-mark">MACRO SIGNAL TERMINAL</div>
+
+  <div class="bh-center">
+    <button class="bh-portal-btn" onclick="openRadar()" aria-label="GREENLIGHT">
+      <div class="bh-aura"></div>
+      <div class="bh-accretion"></div>
+      <div class="bh-ring"></div>
+      <div class="bh-horizon">
+        <div class="mini-signal" aria-hidden="true">
+          <span class="ms-dot r"></span>
+          <span class="ms-dot a"></span>
+          <span class="ms-dot g"></span>
+        </div>
+      </div>
+    </button>
+
+    <p class="slogan-flow">Where choices become results.</p>
+
+    <button class="greenlight-btn" onclick="openRadar()">
+      <span class="gl-led"></span>
+      <span>GREENLIGHT</span>
+      <span class="gl-arrow" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+          <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+          <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+        </svg>
+      </span>
+    </button>
+    <div class="tap-hint">TAP TO ENTER</div>
+  </div>
+
+  <div class="bh-credit">바다정원 &amp; 태류 제작</div>
+</section>
+
+<div class="wrap hidden" id="main-app">
+  <header class="header">
+    <div class="header-left">
+      <h1 class="title">Where choices become results.</h1>
+      <p class="sub" id="updated-sub">2026.12.12 · NY &amp; SEOUL CLOSE</p>
+    </div>
+    <div style="display:flex; gap:6px; flex-shrink:0;">
+      <button class="pill-btn" onclick="showGate()">INTRO</button>
+      <button class="pill-btn" onclick="resetMarket()">RESET</button>
+    </div>
+  </header>
+
+  <section class="black-hero">
+    <div class="hero-main">
+      <div class="traffic-housing" aria-label="Market Signal">
+        <div class="lamp red" id="lamp-red" onclick="toast('RED · 현금·달러 방어 구간')"></div>
+        <div class="lamp amber" id="lamp-amber" onclick="toast('AMBER · 변동성 경계 및 분할 대응')"></div>
+        <div class="lamp green" id="lamp-green" onclick="toast('GREEN · 유동성·심리 안정 구간')"></div>
+      </div>
+      <div class="hero-body">
+        <span class="signal-pill pill-amber" id="hero-tag">SCORE 54 · AMBER</span>
+        <h2 class="hero-title" id="hero-title">변동성과 기회의 경계선</h2>
+        <p class="hero-desc" id="hero-desc">유가는 안정됐지만 미국 금리(4.25%)와 VIX(23.4)가 경계 구간입니다. 현금 비중을 쥔 분할 대응이 유리합니다.</p>
+        <button class="score-guide-btn" id="sg-btn" onclick="toggleScoreGuide()">SCORE 기준 ▾</button>
+      </div>
+    </div>
+    <div class="score-guide-box hidden" id="sg-box">
+      <div style="color:var(--gold); font-weight:700; margin-bottom:2px;">100점 만점 감점 기준 · 자체 거시 온도계</div>
+      <div class="sg-badges">
+        <span>🟢 68+ 안정</span>
+        <span>🟡 43~67 경계</span>
+        <span>🔴 ~42 방어</span>
+      </div>
+      <div class="sg-row"><span class="sg-label">VIX (&lt;20 / 20~30 / 30+)</span><span class="sg-val">-6 / -18 / -32</span></div>
+      <div class="sg-row"><span class="sg-label">WTI 유가 (&lt;$82 / 82~95 / 95+)</span><span class="sg-val">-5 / -15 / -28</span></div>
+      <div class="sg-row"><span class="sg-label">미10년 금리 (&lt;4.5 / 4.5~5.1 / 5.1+)</span><span class="sg-val">-5 / -16 / -25</span></div>
+      <div class="sg-row"><span class="sg-label">원/달러 (&lt;1320 / 1320~1400 / 1400+)</span><span class="sg-val">-3 / -10 / -18</span></div>
+      <div id="sg-calc" style="margin-top:7px; font-family:var(--font-mono); font-size:0.96em; color:#E5C178;"></div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" id="tbtn-board" onclick="switchTab('board')">시장 지표</button>
+    <button class="tab-btn" id="tbtn-lead" onclick="switchTab('lead')">선행 · 동행</button>
+    <button class="tab-btn" id="tbtn-sim" onclick="switchTab('sim')">시뮬레이터</button>
+  </nav>
+
+  <!-- 탭 1: 시장 지표 -->
+  <section id="panel-board">
+    <div class="grid" id="metrics-grid"></div>
+  </section>
+
+  <!-- 탭 2: 선행·동행 지표 -->
+  <section id="panel-lead" class="hidden">
+    <div class="black-box" style="margin-bottom:12px;">
+      <div class="m-head" style="margin-bottom:6px;">
+        <span class="m-name" style="color:var(--gold); font-family:var(--font-mono);">LEADING &amp; COINCIDENT · 2026.10–11</span>
+        <span class="m-led" style="background:#FFB300; box-shadow:0 0 10px #FFB300;"></span>
+      </div>
+      <p style="margin:0; font-size:0.84em; color:var(--text-sub); line-height:1.55; word-break:keep-all;" id="lead-headline">동행지수는 아직 100 위지만, <strong style="color:var(--text);">뉴스심리지수(90.84)와 OECD·국내 선행지수</strong>가 나란히 꺾이며 둔화 신호를 보내고 있습니다.</p>
+    </div>
+    <div class="grid" id="lead-grid"></div>
+  </section>
+
+  <!-- 탭 3: 시뮬레이터 -->
+  <section id="panel-sim" class="hidden">
+    <div class="black-box">
+      <p style="margin:0 0 14px; font-size:0.84em; color:var(--text-sub); word-break:keep-all;">슬라이더를 움직여 보세요. 거시 변수가 바뀔 때 상단 신호등이 어떻게 반응하는지 즉시 확인할 수 있습니다.</p>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>VIX 공포지수</span><span class="slider-val" id="s-vix-v">23.4</span></div>
+        <input type="range" id="s-vix" min="11" max="45" step="0.5" value="23.4" oninput="onSimChange()">
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>WTI 국제유가 ($/bbl)</span><span class="slider-val" id="s-oil-v">$77.2</span></div>
+        <input type="range" id="s-oil" min="55" max="120" step="0.5" value="77.2" oninput="onSimChange()">
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>미 국채 10년물 금리</span><span class="slider-val" id="s-rate-v">4.88%</span></div>
+        <input type="range" id="s-rate" min="3.2" max="6.0" step="0.05" value="4.88" oninput="onSimChange()">
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>원/달러 환율</span><span class="slider-val" id="s-fx-v">1,328원</span></div>
+        <input type="range" id="s-fx" min="1180" max="1500" step="2" value="1328" oninput="onSimChange()">
+      </div>
+    </div>
+    <button class="pill-btn" style="width:100%; padding:12px;" onclick="resetMarket()">ACTUAL CLOSE RESET</button>
+  </section>
+
+  <footer class="app-footer">
+    <span style="font-family:var(--font-serif); font-style:italic; color:var(--gold);">Where choices become results.</span> · 바다정원 &amp; 태류 제작
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* 별빛 흐르는 우주 캔버스 */
+(function initStars() {
+  const canvas = document.getElementById('starfield');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, stars = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (stars.length === 0) {
+      for (let i = 0; i < 85; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.4,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -0.18 - Math.random() * 0.25,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.03,
+          tint: i % 5 === 0 ? '223,190,118' : (i % 7 === 0 ? '110,231,183' : '240,244,255')
+        });
+      }
+    }
+  }
+
+  function frame() {
+    if (!document.getElementById('bh-gate').classList.contains('hidden')) {
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.phase += s.speed;
+        if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+        if (s.x < -4) s.x = w + 4;
+        if (s.x > w + 4) s.x = -4;
+        const alpha = 0.22 + 0.72 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.tint},${alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  frame();
+})();
+
+const DEFAULT_LIVE = {
+  updatedAt: '2026.12.12 · NY & SEOUL CLOSE',
+  base: { vix: 23.4, oil: 77.2, rate: 4.88, fx: 1328 },
+  metrics: [
+    {
+      name: '미국 기준금리 (FOMC)',
+      val: '4.00~4.25%',
+      delta: '+0.25%p 인상',
+      level: 'amber',
+      summary: '12월 연준 인상으로 고금리 경계감 재점화',
+      detail: '기준금리가 올라가면서 무위험 채권·현금의 매력이 커졌습니다. 레버리지 투자에는 부담이 커지는 구간입니다.'
+    },
+    {
+      name: 'CNN 공포·탐욕 지수',
+      val: '24 / 100',
+      delta: 'Extreme Fear',
+      level: 'red',
+      summary: '시장 심리가 꽁꽁 얼어붙은 역발상 구간',
+      detail: '공포 지수 25 이하는 단기 악재가 가격에 상당 부분 반영됐음을 뜻합니다. 바닥 확인 전 분할 접근이 원칙입니다.'
+    },
+    {
+      name: 'VIX 변동성 지수',
+      val: '23.43',
+      delta: '-10.67% 진정',
+      level: 'amber',
+      summary: '급등 후 숨 고르기, 여전히 20선 위',
+      detail: '20 이하면 평온, 20~30은 경계 구간입니다. 하루 변동폭이 크므로 한 번에 몰빵하는 매매는 피해야 합니다.'
+    },
+    {
+      name: 'WTI 국제유가',
+      val: '$77.20',
+      delta: '주간 -7.16%',
+      level: 'green',
+      summary: '70달러대 복귀로 물가 공포 완화',
+      detail: '유가가 80달러 아래로 내려오면 기업 원가와 소비자 물가 부담이 줄어 증시에는 숨통이 트입니다.'
+    },
+    {
+      name: '미 국채 10년물 금리',
+      val: '4.883%',
+      delta: '장단기 +12.6bp',
+      level: 'amber',
+      summary: '5% 문턱 앞둔 장기 금리 줄다리기',
+      detail: '10년물 5% 돌파 여부가 성장주 밸류에이션의 핵심 분수령입니다. 고금리 채권 이자 확보에 유리한 시기입니다.'
+    },
+    {
+      name: '원/달러 · 코스피',
+      val: '1,327.7원',
+      delta: '코스피 5,064.3',
+      level: 'amber',
+      summary: '외국인 수급 흔들림 속 수출 체력 방어',
+      detail: '반도체 수출은 강하지만 외국인 자금 이탈 시 코스피 변동폭이 큽니다. 달러 자산과 원화 자산의 균형이 중요합니다.'
+    }
+  ],
+  leading: [
+    {
+      name: '한은 뉴스심리지수 (NSI)',
+      val: '90.84',
+      delta: '11월 · -4.50p',
+      level: 'red',
+      summary: '3개월 연속 하락 · 1년 8개월 만에 최저',
+      detail: '8월 106.47 → 9월 99.39 → 10월 95.34 → 11월 90.84로 장기평균(100)을 밑돌고 있습니다. 소비자심리보다 약 1개월 선행합니다.'
+    },
+    {
+      name: 'OECD 한국 경기선행지수',
+      val: '101.28',
+      delta: '11월 · 5개월 ↓',
+      level: 'amber',
+      summary: '100 위 둔화 국면 (미국 100.94 · 중국 96.49)',
+      detail: '6월 고점(102.42) 이후 1.14p 내려왔습니다. 6개 구성지표 중 제조업 전망·코스피·장단기금리차 등 5개가 둔화 방향입니다.'
+    },
+    {
+      name: '국내 경기선행지수 순환변동치',
+      val: '103.7',
+      delta: '10월 · -0.4p',
+      level: 'amber',
+      summary: '2개월 연속 하락 · 향후 경기 방향 둔화',
+      detail: '8월 104.2 → 9월 104.1 → 10월 103.7로 고점 대비 내려오는 중입니다. 몇 달 뒤 실물 경기 탄력이 약해질 수 있음을 예고합니다.'
+    },
+    {
+      name: '국내 경기동행지수 순환변동치',
+      val: '101.8',
+      delta: '10월 · -0.4p',
+      level: 'amber',
+      summary: '현재 체감 경기 · 1개월째 둔화 전환',
+      detail: '9월 102.2에서 10월 101.8로 꺾였습니다. 아직 장기 추세(100) 위에 있으나 상승 탄력이 한풀 꺾인 상태입니다.'
+    },
+    {
+      name: '한은 소비자심리지수 (CCSI)',
+      val: '103.1',
+      delta: '11월 · -2.3p',
+      level: 'amber',
+      summary: '2개월 연속 하락 · 100선은 방어 중',
+      detail: '9월 106.6 → 10월 105.4 → 11월 103.1로 내려왔습니다. 선행하는 뉴스심리지수(90.84)를 감안하면 추가 하방 압력이 있습니다.'
+    },
+    {
+      name: '한국은행 기준금리',
+      val: '3.25%',
+      delta: '11.26 +0.25%p',
+      level: 'amber',
+      summary: '올해 누적 +0.75%p 인상 · 이자 부담 가중',
+      detail: '7·8·11월 세 차례 인상으로 3.25%까지 올라왔습니다. 가계 이자 부담과 내수 심리에 직접 영향을 주는 변수입니다.'
+    }
+  ]
+};
+
+function getLive() {
+  try {
+    const raw = localStorage.getItem('sa_mtl_live');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.base && Array.isArray(parsed.metrics)) return parsed;
+    }
+  } catch {}
+  return DEFAULT_LIVE;
+}
+
+const LIVE = getLive();
+let cur = { ...LIVE.base };
+document.getElementById('updated-sub').textContent = LIVE.updatedAt;
+
+const LED_STYLE = {
+  green: 'background:#00E676; box-shadow:0 0 10px #00E676;',
+  amber: 'background:#FFB300; box-shadow:0 0 10px #FFB300;',
+  red:   'background:#FF2E4C; box-shadow:0 0 10px #FF2E4C;'
+};
+
+let openDetails = {};
+let openLead = {};
+function renderBoard() {
+  document.getElementById('metrics-grid').innerHTML = LIVE.metrics.map((m, i) => `
+    <div class="metric-card" onclick="toggleMetric(${i})">
+      <div>
+        <div class="m-head">
+          <span class="m-name">${m.name}</span>
+          <span class="m-led" style="${LED_STYLE[m.level] || LED_STYLE.amber}"></span>
+        </div>
+        <div class="m-mid">
+          <span class="m-val">${m.val}</span>
+          <span class="m-delta">${m.delta}</span>
+        </div>
+        <p class="m-summary">${m.summary}</p>
+      </div>
+      <div class="m-detail ${openDetails[i] ? '' : 'hidden'}">${m.detail}</div>
+    </div>
+  `).join('');
+
+  const leadList = LIVE.leading || DEFAULT_LIVE.leading;
+  document.getElementById('lead-grid').innerHTML = leadList.map((m, i) => `
+    <div class="metric-card" onclick="toggleLead(${i})">
+      <div>
+        <div class="m-head">
+          <span class="m-name">${m.name}</span>
+          <span class="m-led" style="${LED_STYLE[m.level] || LED_STYLE.amber}"></span>
+        </div>
+        <div class="m-mid">
+          <span class="m-val">${m.val}</span>
+          <span class="m-delta">${m.delta}</span>
+        </div>
+        <p class="m-summary">${m.summary}</p>
+      </div>
+      <div class="m-detail ${openLead[i] ? '' : 'hidden'}">${m.detail}</div>
+    </div>
+  `).join('');
+}
+
+function toggleMetric(i) { openDetails[i] = !openDetails[i]; renderBoard(); }
+function toggleLead(i) { openLead[i] = !openLead[i]; renderBoard(); }
+
+function evaluateSignal(vix, oil, rate, fx) {
+  let rVix = vix >= 30 ? 32 : (vix >= 20 ? 18 : 6);
+  let rOil = oil >= 95 ? 28 : (oil >= 82 ? 15 : 5);
+  let rRate = rate >= 5.1 ? 25 : (rate >= 4.5 ? 16 : 5);
+  let rFx = fx >= 1400 ? 18 : (fx >= 1320 ? 10 : 3);
+  const risk = rVix + rOil + rRate + rFx;
+
+  const score = Math.max(5, Math.min(98, 100 - risk));
+  const calcEl = document.getElementById('sg-calc');
+  if (calcEl) calcEl.textContent = `현재 계산: 100 - (${rVix}+${rOil}+${rRate}+${rFx}) = ${score}점`;
+  let level = 'amber';
+  if (score >= 68) level = 'green';
+  else if (score <= 42) level = 'red';
+
+  document.getElementById('lamp-red').classList.toggle('on', level === 'red');
+  document.getElementById('lamp-amber').classList.toggle('on', level === 'amber');
+  document.getElementById('lamp-green').classList.toggle('on', level === 'green');
+
+  const tag = document.getElementById('hero-tag');
+  const title = document.getElementById('hero-title');
+  const desc = document.getElementById('hero-desc');
+
+  tag.className = 'signal-pill ' + (level === 'green' ? 'pill-green' : level === 'red' ? 'pill-red' : 'pill-amber');
+  tag.textContent = `SCORE ${score} · ${level === 'amber' ? 'AMBER' : level.toUpperCase()}`;
+
+  if (level === 'green') {
+    title.textContent = '유동성과 심리가 받쳐주는 구간';
+    desc.textContent = `VIX(${vix})와 유가($${oil})가 안정권입니다. 우량 자산을 차분히 모아 가기 좋은 환경이에요.`;
+  } else if (level === 'red') {
+    title.textContent = '현금 방패를 세워야 할 경계 구간';
+    desc.textContent = `VIX(${vix})·유가($${oil})·금리(${rate}%) 압박이 큽니다. 레버리지를 줄이고 달러·단기채로 방어할 때입니다.`;
+  } else {
+    title.textContent = '변동성과 기회의 경계선';
+    desc.textContent = `유가($${oil})는 버텨주지만 금리(${rate}%)와 VIX(${vix})가 경계선입니다. 현금을 쥔 분할 대응이 유리합니다.`;
+  }
+}
+
+function onSimChange() {
+  cur.vix = parseFloat(document.getElementById('s-vix').value);
+  cur.oil = parseFloat(document.getElementById('s-oil').value);
+  cur.rate = parseFloat(document.getElementById('s-rate').value);
+  cur.fx = parseInt(document.getElementById('s-fx').value, 10);
+
+  document.getElementById('s-vix-v').textContent = cur.vix.toFixed(1);
+  document.getElementById('s-oil-v').textContent = '$' + cur.oil.toFixed(1);
+  document.getElementById('s-rate-v').textContent = cur.rate.toFixed(2) + '%';
+  document.getElementById('s-fx-v').textContent = cur.fx.toLocaleString('ko-KR') + '원';
+  evaluateSignal(cur.vix, cur.oil, cur.rate, cur.fx);
+}
+
+function resetMarket() {
+  cur = { ...LIVE.base };
+  document.getElementById('s-vix').value = cur.vix;
+  document.getElementById('s-oil').value = cur.oil;
+  document.getElementById('s-rate').value = cur.rate;
+  document.getElementById('s-fx').value = cur.fx;
+  onSimChange();
+  toast('최신 실제 마감 수치로 복원했어요');
+}
+
+function switchTab(t) {
+  ['board','lead','sim'].forEach(k => {
+    document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
+    document.getElementById('tbtn-' + k).classList.toggle('active', k === t);
+  });
+}
+
+let _ctx = null;
+function playTap() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!_ctx) _ctx = new Ctx();
+    if (_ctx.state === 'suspended') _ctx.resume();
+    const now = _ctx.currentTime;
+    const o = _ctx.createOscillator();
+    const g = _ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(560, now);
+    o.frequency.exponentialRampToValueAtTime(820, now + 0.04);
+    g.gain.setValueAtTime(0.06, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    o.connect(g); g.connect(_ctx.destination);
+    o.start(now); o.stop(now + 0.065);
+  } catch {}
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('button, .metric-card, .lamp');
+  if (el) {
+    playTap();
+    el.classList.add('tap-flash');
+    setTimeout(() => el.classList.remove('tap-flash'), 200);
+  }
+});
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function openRadar() {
+  const gate = document.getElementById('bh-gate');
+  gate.classList.add('opening');
+  setTimeout(() => {
+    gate.classList.add('hidden');
+    gate.classList.remove('opening');
+    document.getElementById('main-app').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, 480);
+}
+
+function showGate() {
+  document.getElementById('main-app').classList.add('hidden');
+  document.getElementById('bh-gate').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function toggleScoreGuide() {
+  const box = document.getElementById('sg-box');
+  const btn = document.getElementById('sg-btn');
+  const closed = box.classList.toggle('hidden');
+  btn.textContent = closed ? 'SCORE 기준 ▾' : 'SCORE 기준 ▴';
+}
+
+renderBoard();
+resetMarket();
+</script>
+</body>
+</html>
