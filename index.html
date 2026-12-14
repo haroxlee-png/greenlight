@@ -875,8 +875,8 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
 })();
 
 const DEFAULT_LIVE = {
-  updatedAt: '2026.12.12 · NY & SEOUL CLOSE',
-  base: { vix: 23.4, oil: 77.2, rate: 4.88, fx: 1328 },
+  updatedAt: '2026.12.14 · SEOUL CLOSE',
+  base: { vix: 23.25, oil: 77.2, rate: 4.88, fx: 1322 },
   metrics: [
     {
       name: '미국 기준금리 (FOMC)',
@@ -896,8 +896,8 @@ const DEFAULT_LIVE = {
     },
     {
       name: 'VIX 변동성 지수',
-      val: '23.43',
-      delta: '-10.67% 진정',
+      val: '23.25',
+      delta: '-11.36% 진정',
       level: 'amber',
       summary: '급등 후 숨 고르기, 여전히 20선 위',
       detail: '20 이하면 평온, 20~30은 경계 구간입니다. 하루 변동폭이 크므로 한 번에 몰빵하는 매매는 피해야 합니다.'
@@ -905,7 +905,7 @@ const DEFAULT_LIVE = {
     {
       name: 'WTI 국제유가',
       val: '$77.20',
-      delta: '주간 -7.16%',
+      delta: '-5.75% 하락',
       level: 'green',
       summary: '70달러대 복귀로 물가 공포 완화',
       detail: '유가가 80달러 아래로 내려오면 기업 원가와 소비자 물가 부담이 줄어 증시에는 숨통이 트입니다.'
@@ -913,18 +913,18 @@ const DEFAULT_LIVE = {
     {
       name: '미 국채 10년물 금리',
       val: '4.883%',
-      delta: '장단기 +12.6bp',
+      delta: '장단기 +14bp',
       level: 'amber',
       summary: '5% 문턱 앞둔 장기 금리 줄다리기',
       detail: '10년물 5% 돌파 여부가 성장주 밸류에이션의 핵심 분수령입니다. 고금리 채권 이자 확보에 유리한 시기입니다.'
     },
     {
       name: '원/달러 · 코스피',
-      val: '1,327.7원',
-      delta: '코스피 5,064.3',
+      val: '1,322.3원',
+      delta: '코스피 5,131.24',
       level: 'amber',
-      summary: '외국인 수급 흔들림 속 수출 체력 방어',
-      detail: '반도체 수출은 강하지만 외국인 자금 이탈 시 코스피 변동폭이 큽니다. 달러 자산과 원화 자산의 균형이 중요합니다.'
+      summary: '기관·기타법인 방어 반등, 외인 매도 지속',
+      detail: '코스피가 5,131.24(+1.32%)로 반등했으나 외국인은 9,616억 원 순매도를 이어갔습니다. SK하이닉스 자사주 매입 종료 이후 수급 공백에 유의해야 합니다.'
     }
   ],
   leading: [
