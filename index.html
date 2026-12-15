@@ -875,8 +875,8 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
 })();
 
 const DEFAULT_LIVE = {
-  updatedAt: '2026.12.15 · 08:30 KST',
-  base: { vix: 24.61, oil: 77.52, rate: 4.86, fx: 1324.7 },
+  updatedAt: '2026.12.15 · 15:30 KST',
+  base: { vix: 24.61, oil: 76.97, rate: 4.85, fx: 1344.4 },
   metrics: [
     {
       name: '미국 기준금리 (FOMC)',
@@ -904,15 +904,15 @@ const DEFAULT_LIVE = {
     },
     {
       name: 'WTI 국제유가',
-      val: '$77.52',
-      delta: '+0.4% 소폭 반등',
+      val: '$76.97',
+      delta: '-0.71% 소폭 하락',
       level: 'green',
       summary: '중동 긴장에도 70달러대 유지 · 물가 부담 제한',
       detail: '호르무즈 해협 긴장에도 내년 공급 과잉 전망이 상단을 누르고 있습니다. 유가가 80달러 아래에 머물면 물가 압력은 완화됩니다.'
     },
     {
       name: '미 국채 10년물 금리',
-      val: '4.86%',
+      val: '4.85%',
       delta: '장단기 +14bp',
       level: 'amber',
       summary: '5% 문턱 앞둔 장기 금리 · 장단기차 축소',
@@ -920,11 +920,11 @@ const DEFAULT_LIVE = {
     },
     {
       name: '원/달러 · 코스피',
-      val: '1,324.7원',
-      delta: '야간선물 -0.94%',
-      level: 'amber',
-      summary: '강달러 상승 압력 · 하이닉스 자사주 종료 변수',
-      detail: '코스피가 전일 5,131.24로 반등했으나 야간선물이 771.80(-0.94%)으로 밀렸습니다. 오늘 SK하이닉스 자사주 종료 이후 수급 공백에 유의해야 합니다.'
+      val: '1,344.4원',
+      delta: '코스피 5,010 (-2.36%)',
+      level: 'red',
+      summary: '외국인 2.82조 투매 · 환율 +22.1원 급등',
+      detail: '장중 4,899선까지 밀리며 5,000선이 무너졌다가 막판 5,010.04로 방어했습니다. EWY 분배락·하이닉스 자사주 종료·강달러가 겹쳤습니다.'
     }
   ],
   leading: [
