@@ -984,7 +984,13 @@ function getLive() {
     const raw = localStorage.getItem('sa_mtl_live');
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.base && Array.isArray(parsed.metrics)) return parsed;
+      if (parsed && parsed.base && Array.isArray(parsed.metrics)) {
+        // 배포본(DEFAULT_LIVE)이 더 최신이면 구버전 브라우저 캐시를 덮어씌움
+        const cachedDate = String(parsed.updatedAt || '');
+        const latestDate = String(DEFAULT_LIVE.updatedAt || '');
+        if (cachedDate >= latestDate) return parsed;
+        localStorage.removeItem('sa_mtl_live');
+      }
     }
   } catch {}
   return DEFAULT_LIVE;
