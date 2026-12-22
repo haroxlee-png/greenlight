@@ -539,11 +539,13 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
   /* 블랙 카드 그리드 */
   .grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
+    width: 100%;
+    max-width: 100%;
   }
   @media (min-width: 640px) {
-    .grid { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   .metric-card {
@@ -554,6 +556,10 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
     cursor: pointer;
     transition: border-color 0.16s ease, background 0.16s ease;
   }
@@ -566,6 +572,7 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    min-width: 0;
     margin-bottom: 10px;
   }
   .m-name {
@@ -573,6 +580,8 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
     font-weight: 600;
     color: var(--text-sub);
     letter-spacing: -0.01em;
+    min-width: 0;
+    flex: 1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -585,18 +594,23 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
   }
   .m-mid {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 8px;
+    gap: 4px 10px;
+    min-width: 0;
     margin-bottom: 8px;
   }
   .m-val {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: clamp(1.24em, 4.5vw, 1.44em);
+    font-size: clamp(1.18em, 4.4vw, 1.4em);
     font-weight: 700;
     letter-spacing: -0.03em;
-    white-space: nowrap;
+    line-height: 1.25;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .m-delta {
     font-family: var(--font-mono);
@@ -604,9 +618,10 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
     font-size: 0.74em;
     font-weight: 600;
     color: var(--text-sub);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
     text-align: right;
   }
   .m-summary {
@@ -614,6 +629,8 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
     font-size: 0.81em;
     color: var(--text-sub);
     line-height: 1.45;
+    max-width: 100%;
+    overflow-wrap: break-word;
     word-break: keep-all;
   }
   .m-detail {
@@ -623,6 +640,8 @@ if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') &
     font-size: 0.8em;
     color: #D1D5DB;
     line-height: 1.55;
+    max-width: 100%;
+    overflow-wrap: break-word;
     word-break: keep-all;
   }
 
